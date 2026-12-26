@@ -1,0 +1,19 @@
+:root{--wine:#244967;--green:#244967}
+.x{margin:34px auto 0;text-align:center;position:relative}.x button{font:inherit;background:none;border:0;cursor:pointer;padding:0;color:inherit}
+.x svg{display:block;margin:auto}.note{font:1.5rem Caveat,Ruqaa;color:#244967;direction:ltr}
+.medal{perspective:700px;width:180px;height:250px}.coin{display:block;position:relative;width:180px;height:250px;transform-style:preserve-3d;transition:1s}
+.flip .coin{transform:rotateY(180deg)}.side{position:absolute;inset:0;backface-visibility:hidden}.side.r{transform:rotateY(180deg)}
+.side.r span{position:absolute;top:118px;left:35px;width:110px;font:1.1rem/1.2 Caveat,Ruqaa;direction:ltr;color:#342b27}
+.ripple{position:absolute;left:50%;top:160px;width:130px;height:130px;margin:-65px;border:2px solid #7898b5;border-radius:50%;opacity:0;pointer-events:none}
+.flip .ripple{animation:rip 1.8s 3}.flip .ripple+.ripple{animation-delay:.6s}@keyframes rip{0%{scale:.6;opacity:.8}100%{scale:1.8;opacity:0}}
+.shot{display:none;width:240px;margin:14px auto;background:#fffdf7;padding:8px 8px 16px;box-shadow:0 8px 18px #0005;rotate:-2deg}.shot img{width:100%;display:block}
+.shot.on{display:block;animation:dev .9s}@keyframes dev{from{filter:sepia(1) brightness(2);translate:0 -12px}}
+.x button.book{width:190px;min-height:240px;margin:auto;background:linear-gradient(90deg,#14304a 14px,#c5a46d 14px 17px,#244967 17px);border:0;box-shadow:6px 6px 0 #e8dcc0,10px 14px 18px #0006;color:#e9d29a;display:grid;place-content:center;padding:20px;font:1.2rem Playfair;direction:ltr}
+.parch{background:radial-gradient(#f8ecc8,#dfc38a);padding:18px;margin:18px auto;max-width:340px;font:1.2rem/2 Ruqaa;rotate:1deg}
+.vinyl{width:120px;height:120px;border-radius:50%;margin:18px auto 0;background:radial-gradient(#dceaf2 0 3px,#7898b5 4px 22px,#0000 23px),repeating-radial-gradient(#151515 0 3px,#2d2d2d 4px 5px);box-shadow:0 8px 16px #0006}.playing .vinyl{animation:spin 4s linear infinite}
+.air{position:fixed;pointer-events:none;z-index:4;animation:fly 26s linear infinite;left:-40px}@keyframes fly{25%{translate:28vw -60px;rotate:14deg}50%{translate:55vw 30px;rotate:-10deg}100%{translate:115vw -40px}}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:80% 0;background:#a9cde3cc;pointer-events:none;z-index:4;animation:fall 16s linear infinite}@keyframes fall{to{translate:60px 110vh;rotate:420deg}}
+.sun{position:absolute;pointer-events:none;width:70px;top:30px;left:50%;margin-left:-35px;animation:spin 60s linear infinite;opacity:.85}
+.paws{position:absolute;bottom:34px;left:22px;opacity:.35;font-size:1.1rem;rotate:-25deg;pointer-events:none}
+.ray{position:fixed;inset:0;pointer-events:none;z-index:7;background:linear-gradient(115deg,#0000 30%,#ffe3a066 50%,#0000 70%);animation:ray 1.6s forwards}@keyframes ray{from{translate:-100%}to{translate:100%;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.air,.petal,.ray{display:none}}

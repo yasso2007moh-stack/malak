@@ -1,0 +1,25 @@
+// إضافات شخصية فوق الألبوم، من غير تغيير وظائفه
+(()=>{const C=window.CONTENT,P=[...document.querySelectorAll('.page')],q=s=>document.querySelector(s);
+const el=(parent,cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;parent.append(d);return d};
+const svg=(w,h,b,s=w)=>`<svg viewBox="0 0 ${w} ${h}" width="${s}" aria-hidden="true">${b}</svg>`;
+const sun=svg(80,80,'<g stroke="#c5a46d" stroke-width="3" stroke-linecap="round">'+[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M40 4v12" transform="rotate(${a} 40 40)"/>`).join('')+'</g><circle cx="40" cy="40" r="17" fill="#e7c778" stroke="#a88a52"/>');
+[0,3,7,12].forEach(i=>el(P[i],'sun',sun));
+const medal=t=>svg(180,250,`<path d="M45 0h38l24 95H80z" fill="#244967"/><path d="M135 0H97L73 95h27z" fill="#7898b5"/><circle cx="90" cy="160" r="78" fill="#c5a46d" stroke="#80672f" stroke-width="5"/><circle cx="90" cy="160" r="66" fill="none" stroke="#f0dca8" stroke-width="2" stroke-dasharray="3 4"/>${t}`);
+const wave='<path d="M55 182q9-8 18 0t18 0 18 0 18 0M55 194q9-8 18 0t18 0 18 0 18 0" fill="none" stroke="#244967" stroke-width="3"/>';
+const m=el(P[8],'x',`<i class="ripple"></i><i class="ripple"></i><button class="medal" aria-label="اقلب الميدالية"><span class="coin"><span class="side">${medal(`<text x="90" y="145" text-anchor="middle" font="600 28px Playfair" style="font:600 28px Playfair" fill="#342b27">MALAK</text><text x="90" y="166" text-anchor="middle" style="font:10px Playfair;letter-spacing:.5px" fill="#342b27">THE BLUE LANE CHAMPION</text>${wave}`)}</span><span class="side r">${medal('')}<span>${C.medalMessage}</span></span></span></button>`);
+m.querySelector('button').onclick=()=>m.classList.toggle('flip');
+const shots=C.pages.flatMap(p=>p.photos.map(n=>[n,p.date||'']));let k=0;
+const cam=el(P[3],'x',`<h2 dir="ltr">The Moments Collector</h2><button aria-label="اعرض صورة">${svg(200,130,'<rect x="8" y="30" width="184" height="94" rx="10" fill="#342b27"/><rect x="8" y="50" width="184" height="54" fill="#7898b5"/><path d="M60 30l12-22h56l12 22z" fill="#c5a46d"/><rect x="24" y="18" width="24" height="12" fill="#c5a46d"/><circle cx="100" cy="77" r="38" fill="#c5a46d"/><circle cx="100" cy="77" r="29" fill="#14222f"/><circle cx="89" cy="66" r="7" fill="#a9cde3"/><rect x="158" y="38" width="22" height="8" fill="#faf6ee"/>')}</button><div class="note">${C.cameraNote}</div><small>دوس على الكاميرا 📷</small><div class="shot"><img alt="من ذكرياتنا"><div></div></div>`);
+cam.querySelector('button').onclick=()=>{const s=cam.querySelector('.shot'),[n,d]=shots[k++%shots.length];s.classList.remove('on');void s.offsetWidth;s.querySelector('img').src=`assets/images/${n}.jpg`;s.querySelector('div').textContent=d;s.classList.add('on')};
+el(P[5],'x',svg(100,80,'<path d="M8 22q22 30 52 38 18 4 32 8 3 6-6 6H60q-10-12-24-14l-6 16h-4l2-24Q6 44 8 22z" fill="#dceaf2" stroke="#244967" stroke-width="2.5"/>',90)+'<div class="note">A Little Extra Elegance</div>');
+el(P[9],'paws','🐾 &nbsp; 🐾<br>&nbsp; 🐾');
+el(P[10],'x','<div class="vinyl"></div><div class="note" dir="rtl">أكتر أغنية بتفكرني بينا</div>');
+const peek=new URLSearchParams(location.search).get('peek')==='kh27';
+const b=el(P[11],'x',`<button class="book">A Story Worth Keeping<small>The Count of Monte Cristo</small><span style="font-size:2rem">🗝</span></button><div class="parch" hidden></div>`);
+P[11].insertBefore(b,q('.seal'));
+const msg=C.bookMessage||(peek?'[ مكان رسالتك: اكتبها في bookMessage جوه content.js ]':'✦');
+b.querySelector('button').onclick=()=>{const p=b.querySelector('.parch');p.textContent=msg;p.hidden=!p.hidden};
+const fly='<path d="M20 16C8-4-4 6 6 17c-8 8 4 18 14 2 10 16 22 6 14-2 10-11-2-21-14-1z" fill="#7898b5" stroke="#244967"/><path d="M20 10v18" stroke="#342b27" stroke-width="2"/>';
+[[18,0],[68,-13]].forEach(([y,d])=>{const a=el(document.body,'air',svg(40,32,fly,30));a.style.cssText=`top:${y}vh;animation-delay:${d}s`});
+[8,37,66,89].forEach((x,i)=>{el(document.body,'petal','').style.cssText=`left:${x}vw;animation-delay:${-i*4.3}s`});
+q('#open').addEventListener('click',()=>{const r=el(document.body,'ray','');setTimeout(()=>r.remove(),1700)})})();
